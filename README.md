@@ -1,6 +1,10 @@
 # Home Safely Solutions
 
-Home Safely Solutions provides reliable home maintenance and repair services in Al Amarat, Muscat, Oman. Managed by Kamran Khan, the business has been serving local homes since 2016. We aim to make home maintenance straightforward: we visit your property, inspect the work, explain what is needed, and discuss the price before work begins.
+## About us
+
+Home Safely Solutions provides dependable home maintenance and repair services in Al Amarat, Muscat, Oman. Led by Kamran Khan, we have been serving local customers since 2016, bringing around 10 years of hands-on experience and practical knowledge to home repair and maintenance work.
+
+We take pride in delivering careful, quality service and work hard to leave every customer satisfied. We listen to your needs, inspect the job at your property, explain the work clearly, and discuss the price before we begin. Our goal is to make it easy to get trusted help for your home, with respectful service and work done with care.
 
 ## Services
 
