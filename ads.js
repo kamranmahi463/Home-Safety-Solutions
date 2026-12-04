@@ -1,40 +1,54 @@
-/* Home Safely Solutions - Google AdSense control file
-   Upload this file next to index.html.
-   Approval ke baad sirf neeche 3 settings badlein. */
+/* Home Safely Solutions - Google AdSense control file.
+   Keep ads disabled until approval and until a real ad unit slot ID is configured. */
 var ADS = {
-  enabled: false,                 // approval ke baad true kar dein
-  client: "ca-pub-3874647153529072", // apna AdSense publisher ID
-  slot: "0000000000"              // apna ad unit (banner) slot ID
+  enabled: false,
+  client: "ca-pub-3874647153529072",
+  slot: "0000000000"
 };
 
 (function () {
   var loaded = false;
+
   function valid() {
-    return ADS.enabled && /^ca-pub-\d{10,}$/.test(ADS.client) && /^\d{6,}$/.test(ADS.slot);
+    return ADS.enabled === true &&
+      /^ca-pub-\d{10,}$/.test(ADS.client) &&
+      /^\d{6,}$/.test(ADS.slot) &&
+      !/^0+$/.test(ADS.slot);
   }
+
   function run() {
-    if (!valid()) return; // disabled: ad slots hidden rehte hain
+    if (!valid()) return;
+
     if (!loaded) {
-      var s = document.createElement("script");
-      s.async = true;
-      s.crossOrigin = "anonymous";
-      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS.client;
-      document.head.appendChild(s);
+      var script = document.createElement("script");
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADS.client);
+      document.head.appendChild(script);
       loaded = true;
     }
+
     var slots = document.querySelectorAll(".adslot:not([data-done])");
     for (var i = 0; i < slots.length; i++) {
-      var el = slots[i];
-      el.setAttribute("data-done", "1");
-      el.style.display = "block";
-      el.style.margin = "16px 0";
-      el.style.textAlign = "center";
-      el.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADS.client +
+      var element = slots[i];
+      element.setAttribute("data-done", "1");
+      element.style.display = "block";
+      element.style.margin = "16px 0";
+      element.style.textAlign = "center";
+      element.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADS.client +
         '" data-ad-slot="' + ADS.slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (error) {
+        // Do not interrupt page functionality if advertising is unavailable.
+      }
     }
   }
-  window.addEventListener("hashchange", function () { setTimeout(run, 50); });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  else run();
+
+  window.addEventListener("hashchange", function () { window.setTimeout(run, 50); });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
 })();
